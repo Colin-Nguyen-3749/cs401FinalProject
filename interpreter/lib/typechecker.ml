@@ -1,6 +1,17 @@
 
 
-
+(* 
+ * unify 
+ * This function is the one that actually performs the unification. 
+ * It takes in a list of pairs of types. Each pair is an 
+ * equality constraint that must be dealt with. When unification
+ * finishes, it either returns None if unification was unsuccessful, 
+ * or else it returns a unifier, a mapping from type variable IDs 
+ * to types that represents the result of unification. This
+ * returned map is reprented by an association list, a list of pairs 
+ * of input-output mappings where more recent mappings for the same 
+ * input are given preference.
+ *)
 let unify : (Type.ty * Type.ty) list : (int * Type.ty) list option = 
 
   
