@@ -12,6 +12,14 @@
  * of input-output mappings where more recent mappings for the same 
  * input are given preference.
  *)
-let unify : (Type.ty * Type.ty) list : (int * Type.ty) list option = 
+let unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
 
   
+(* 
+ * infer
+ * This function ropes unification into the
+ * interpretation process. It takes an ast 
+ * representing an expression and gives its type (or
+ * else returns None).
+ *)
+let infer (unif: Exp.ast) : Type.ty option = 
