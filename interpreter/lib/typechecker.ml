@@ -13,6 +13,16 @@
  * input are given preference.
  *)
 let unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
+  match input with
+  | [] -> None 
+  | x::xs ->
+    match x with 
+    | (a, b) ->
+
+(* Questions:
+ * What is an equality constraint?
+ 
+ *)
 
   
 (* 
@@ -22,4 +32,4 @@ let unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option =
  * representing an expression and gives its type (or
  * else returns None).
  *)
-let infer (unif: Exp.ast) : Type.ty option = 
+let infer (unif : Exp.ast) : Type.ty option = 
