@@ -12,8 +12,8 @@
  * of input-output mappings where more recent mappings for the same 
  * input are given preference.
  *)
-let rec unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
-  match input with 
+let rec unify : (constraints : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
+  match lst with 
   (* | [] -> return a unifier *)
   | x::xs ->
     match x with 
@@ -26,7 +26,17 @@ let rec unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option
  * What does the input look like? Why is it a tuple of two types?
  *)
 
+(* 
+ * inferHelper
+ *)
+let rec inferHelper (ast : Exp.ast) (constraints : (Type.ty * Type.ty) list) : (Type.ty * Type.ty) list =
+  (* Questions
+  How do we get a subexpression out of the ast?
+  How do we represent this type in the constraints list? 
+    Remember, it must match the input for unifer!
   
+   *)
+
 (* 
  * infer
  * This function ropes unification into the
@@ -38,3 +48,4 @@ let infer (ast : Exp.ast) : Type.ty option =
   (* I would call a helper infer function
   so that we can 'build up' a type list and pass
   that into unify in order to unify the constraints! *)
+  inferHelper ast []
