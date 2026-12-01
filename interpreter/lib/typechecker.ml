@@ -12,8 +12,19 @@
  * of input-output mappings where more recent mappings for the same 
  * input are given preference.
  *)
-let unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
-  
+let rec unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
+  match input with 
+  (* | [] -> return a unifier *)
+  | x::xs ->
+    match x with 
+    | (a, b) -> 
+      if a == b 
+        (* then throw away constraint *)
+        (* else replace it everywhere else? *)
+
+(* Questions:
+ * What does the input look like? Why is it a tuple of two types?
+ *)
 
   
 (* 
