@@ -34,4 +34,7 @@ let rec unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option
  * representing an expression and gives its type (or
  * else returns None).
  *)
-let infer (unif : Exp.ast) : Type.ty option = 
+let infer (ast : Exp.ast) : Type.ty option = 
+  (* I would call a helper infer function
+  so that we can 'build up' a type list and pass
+  that into unify in order to unify the constraints! *)
