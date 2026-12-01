@@ -13,16 +13,7 @@
  * input are given preference.
  *)
 let unify : (input : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
-  match input with
-  | [] -> None 
-  | x::xs ->
-    match x with 
-    | (a, b) ->
-
-(* Questions:
- * What is an equality constraint?
- 
- *)
+  
 
   
 (* 
