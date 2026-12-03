@@ -25,20 +25,26 @@ let rec unify : (constraints : (Type.ty * Type.ty) list) : (int * Type.ty) list 
 
 
 (* 
- * inferHelper
+ * subexpressions_types
+ * Goal: Give every subexpression its own unique type
+ * 
+ * Thought: input the ast and an empty list
+ * Go through every subexpression (match base, UnOp, BinOp, TrinOp)
+ * with a number that increments upwards to the list?
+ * Example: 
+ * (((x + 1) + 2) + 3)
+ * (x + 1) : 1 -> [1]
+ * ((x + 1) + 2) : 2 -> [1; 2]
+ * (((x + 1) + 2) + 3) : 3 -> [1; 2; 3]
+ * Does this make sense? Idk what else to use other than a simple int list
+ *
  *)
-let rec inferHelper (ast : Exp.ast) (constraints : (Type.ty * Type.ty) list) : (Type.ty * Type.ty) list =
-  (* Questions
-  How do we get a subexpression out of the ast?
-  How do we represent this type in the constraints list? 
-    Remember, it must match the input for unifer!
-   *)
+let rec subexpressions_types (ast : Exp.ast) (constraints : )
   match ast with
-  | Base -> []
-  | UnOp -> 
+  | Base -> 
 
-  | BinOp ->
-  | TrinOp ->
+let rec variables_types (ast : Exp.ast) (constraints : (Type.ty * Type.ty) list) : (Type.ty * Type.ty) list =
+
 
 
 (* 
@@ -56,3 +62,4 @@ let infer (ast : Exp.ast) : Type.ty option =
   (* Step 4: Unify the constraints to get a unifier, a mapping from the original type 
   variables to their unified form *)
   (* Step 5: Use the unifier to recover the type of the original expression *)
+  
