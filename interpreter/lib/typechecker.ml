@@ -22,9 +22,7 @@ let rec unify : (constraints : (Type.ty * Type.ty) list) : (int * Type.ty) list 
         (* then throw away constraint *)
         (* else replace it everywhere else? *)
 
-(* Questions:
- * What does the input look like? Why is it a tuple of two types?
- *)
+
 
 (* 
  * inferHelper
@@ -34,8 +32,14 @@ let rec inferHelper (ast : Exp.ast) (constraints : (Type.ty * Type.ty) list) : (
   How do we get a subexpression out of the ast?
   How do we represent this type in the constraints list? 
     Remember, it must match the input for unifer!
-  
    *)
+  match ast with
+  | Base -> []
+  | UnOp -> 
+
+  | BinOp ->
+  | TrinOp ->
+
 
 (* 
  * infer
@@ -45,7 +49,10 @@ let rec inferHelper (ast : Exp.ast) (constraints : (Type.ty * Type.ty) list) : (
  * else returns None).
  *)
 let infer (ast : Exp.ast) : Type.ty option = 
-  (* I would call a helper infer function
-  so that we can 'build up' a type list and pass
-  that into unify in order to unify the constraints! *)
-  inferHelper ast []
+  (* Step 1: Give every subexpression its own new type variable *)
+  (* Step 2: Give every program variable its own new type variable *)
+  (* Step 3: Traverse the expression and collect constraints on the variables
+  based on how they are used *)
+  (* Step 4: Unify the constraints to get a unifier, a mapping from the original type 
+  variables to their unified form *)
+  (* Step 5: Use the unifier to recover the type of the original expression *)
