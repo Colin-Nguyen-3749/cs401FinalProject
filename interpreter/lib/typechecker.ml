@@ -39,7 +39,7 @@ let rec unify : (constraints : (Type.ty * Type.ty) list) : (int * Type.ty) list 
  * Does this make sense? Idk what else to use other than a simple int list
  *
  *)
-let rec subexpressions_types (ast : Exp.ast) (constraints : )
+let rec subexpressions_types (ast : Exp.ast) (constraints : int list) (type_counter : int) : int list = 
   match ast with
   | Base -> 
 
