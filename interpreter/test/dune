@@ -1,3 +1,6 @@
-(test
- (name test_interpreter)
- (libraries interpreter))
+; This file tells dune which test files to run when you type "dune test".
+
+; Each name is a test file in this folder (one per phase) and each one uses the code from the lib folder.
+(tests
+ (names test_reader)
+ (libraries lib))
