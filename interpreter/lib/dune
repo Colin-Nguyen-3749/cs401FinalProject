@@ -1,7 +1,13 @@
-(library
- (name interpreter))
+; This file tells dune (the build tool) how to build the lib folder.
 
+; All the .ml files in this folder are bundled into one library called "lib".
+; Other code uses it by writing "open Lib" (like bin/main.ml does).
+(library
+ (name lib))
+
+; Turns lexer.mll into OCaml code. What the lexer does it that it splits source code into tokens.
 (ocamllex lexer)
 
+; Turns parser.mly into OCaml code using Menhir. The parser arranges tokens into an AST.
 (menhir
- modules parser)
+ (modules parser))

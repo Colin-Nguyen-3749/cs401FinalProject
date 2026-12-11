@@ -1,4 +1,8 @@
+; This file tells dune how to build the program you run from the terminal.
+
+; Builds main.ml into main.exe which uses the code from the lib folder.
+; You can run it with: dune exec ./bin/main.exe -- path/to/file
 (executable
  (public_name interpreter)
  (name main)
- (libraries interpreter))
+ (libraries lib))
