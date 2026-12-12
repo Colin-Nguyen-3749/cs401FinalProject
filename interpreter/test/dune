@@ -2,5 +2,5 @@
 
 ; Each name is a test file in this folder (one per phase) and each one uses the code from the lib folder.
 (tests
- (names test_reader)
+ (names test_reader test_parser)
  (libraries lib))
