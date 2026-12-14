@@ -6,3 +6,8 @@
  (public_name interpreter)
  (name main)
  (libraries lib))
+
+(ocamllex lexer)
+
+(menhir
+ (modules parser))
