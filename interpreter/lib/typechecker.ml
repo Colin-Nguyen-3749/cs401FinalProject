@@ -13,37 +13,59 @@
  * input are given preference.
  *)
 let rec unify : (constraints : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
-  match lst with 
-  (* | [] -> return a unifier *)
-  | x::xs ->
-    match x with 
-    | (a, b) -> 
-      if a == b 
-        (* then throw away constraint *)
-        (* else replace it everywhere else? *)
+  match constraints with 
+  | _ -> None
+  | _ -> Some()
 
 
+let rec giveTypes (ast : Exp.ast) (typeList : Type.ty list) : Type.ty list =
+  match ast with 
+  | Base b ->
+    begin
+    match b with 
+    | Var s -> 
+    | Int i ->
+    | Bool b' -> 
+    | Unit -> 
+    | Nil -> 
+    end
+  | Unop (u, a) ->
+    begin
+    match u with 
+    | Not -> 
+      giveTypes a typeList
+    | Neg -> 
+      giveTypes a typeList
+    | Fun s' -> 
+    | RecFun (st, st') ->
+    end
+  | BinOp (b, a, a') ->
+    begin
+    match b with 
+    | Add -> 
+    | Sub -> 
+    | Mul ->
+    | Div -> 
+    | Eq -> 
+    | Neq ->
+    | Geq -> 
+    | Leq -> 
+    | Gt -> 
+    | Lt -> 
+    | And -> 
+    | Or -> 
+    | App -> 
+    | Cons -> 
+    | Pair -> 
+    | MatchP (s, s') ->
+    | Let s -> 
+    | LetRec (s, s') ->
+    end
+  | TrinOp (t, a, a', a'') ->
+    match t with 
+    | MatchL (s, s') ->
+    | Cond ->
 
-(* 
- * subexpressions_types
- * Goal: Give every subexpression its own unique type
- * 
- * Thought: input the ast and an empty list
- * Go through every subexpression (match base, UnOp, BinOp, TrinOp)
- * with a number that increments upwards to the list?
- * Example: 
- * (((x + 1) + 2) + 3)
- * (x + 1) : 1 -> [1]
- * ((x + 1) + 2) : 2 -> [1; 2]
- * (((x + 1) + 2) + 3) : 3 -> [1; 2; 3]
- * Does this make sense? Idk what else to use other than a simple int list
- *
- *)
-let rec subexpressions_types (ast : Exp.ast) (constraints : int list) (type_counter : int) : int list = 
-  match ast with
-  | Base -> 
-
-let rec variables_types (ast : Exp.ast) (constraints : (Type.ty * Type.ty) list) : (Type.ty * Type.ty) list =
 
 
 
@@ -62,4 +84,4 @@ let infer (ast : Exp.ast) : Type.ty option =
   (* Step 4: Unify the constraints to get a unifier, a mapping from the original type 
   variables to their unified form *)
   (* Step 5: Use the unifier to recover the type of the original expression *)
-  
+  giveTypes ast []
