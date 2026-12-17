@@ -13,40 +13,54 @@
  * input are given preference.
  *)
 let rec unify : (constraints : (Type.ty * Type.ty) list) : (int * Type.ty) list option = 
-  match lst with 
-  (* | [] -> return a unifier *)
-  | x::xs ->
-    match x with 
-    | (a, b) -> 
-      if a == b 
-        (* then throw away constraint *)
-        (* else replace it everywhere else? *)
+  match constraints with 
+  | _ -> None
+  | _ -> Some()
 
 
-
-(* 
- * subexpressions_types
- * Goal: Give every subexpression its own unique type
- * 
- * Thought: input the ast and an empty list
- * Go through every subexpression (match base, UnOp, BinOp, TrinOp)
- * with a number that increments upwards to the list?
- * Example: 
- * (((x + 1) + 2) + 3)
- * (x + 1) : 1 -> [1]
- * ((x + 1) + 2) : 2 -> [1; 2]
- * (((x + 1) + 2) + 3) : 3 -> [1; 2; 3]
- * Does this make sense? Idk what else to use other than a simple int list
- *
- *)
-let rec subexpressions_types (ast : Exp.ast) (constraints : int list) (type_counter : int) : int list = 
-  match ast with
-  | Base -> 
-
-let rec variables_types (ast : Exp.ast) (constraints : (Type.ty * Type.ty) list) : (Type.ty * Type.ty) list =
-
-
-
+let rec giveTypes (ast : Exp.ast) (constraints : (Exp.ast * Type.ty) list) : (Exp.ast * Type.ty) list =
+  match ast with 
+  | Base b ->
+    match b with 
+    | Int i -> Type.Int
+    | Bool b -> Type.Bool
+    | Unit -> Type.Unit
+    | Nil -> Type.List
+  | UnOp (u, a) -> 
+    match u with 
+    | Not -> constraints @ [(giveTypes a constraints, Type.Bool)]
+    | Neg -> constraints @ [(giveTypes a constraints, Type.Int)]
+    | Fun s -> constraints @ [(giveTypes a constraints, Type.Fun)]
+    | RecFun (s, s') -> constraints @ [(giveTypes a constraints, Type.Fun)]
+  | BinOp (b, a, a') -> 
+    match b with 
+    | Add -> constraints @ [(giveTypes a constraints, giveTypes a' constraints)]
+    | Sub -> constraints @ [(giveTypes a constraints, giveTypes a' constraints)]
+    | Mul -> constraints @ [(giveTypes a constraints, giveTypes a' constraints)]
+    | Div -> constraints @ [(giveTypes a constraints, giveTypes a' constraints)]
+    | Eq -> constraints @ [(giveTypes a constraints, Type.Int)] @ [(giveTypes a' constraints, Type.Int)]
+    | Neq -> constraints @ [(giveTypes a constraints, Type.Int)] @ [(giveTypes a' constraints, Type.Int)]
+    | Geq -> constraints @ [(giveTypes a constraints, Type.Int)] @ [(giveTypes a' constraints, Type.Int)]
+    | Leq -> constraints @ [(giveTypes a constraints, Type.Int)] @ [(giveTypes a' constraints, Type.Int)]
+    | Gt -> constraints @ [(giveTypes a constraints, Type.Int)] @ [(giveTypes a' constraints, Type.Int)]
+    | Lt -> constraints @ [(giveTypes a constraints, Type.Int)] @ [(giveTypes a' constraints, Type.Int)]
+    | And -> constraints @ [(giveTypes a constraints, Type.Bool)] @ [(giveTypes a' constraints, Type.Bool)]
+    | Or -> constraints @ [(giveTypes a constraints, Type.Bool)]  [(giveTypes a' constraints, Type.Bool)]
+    | App -> 
+      constraints @ [(giveTypes a constraints, Type.Fun)] @ [(giveTypes a constraints, giveTypes a' constraints)]
+    | Cons -> constraints @ [(giveTypes a constraints, Type.List(giveTypes a' constraints))]      
+    | Pair -> 
+      constraints @ [(giveTypes a constraints, giveTypes a constraints)] @ [(giveTypes a' constraints, giveTypes a' constraints)]
+    | MatchP (s, s') -> 
+      constraints @ [(giveTypes a constraints, Type.Pair(Type.ty, Type.ty))] @ [(giveTypes a' constraints, Type.ty)] 
+    | Let -> constraints @ [(giveTypes a constraints, giveTypes a' constraints)]
+    | LetRec -> constraints @ [(giveTypes a constraints, giveTypes a' constraints)]
+  | TrinOp (t, a, a', a'') ->
+    match t with 
+    | MatchL (s, s') ->
+      constraints @ [(giveTypes a, Type.List(giveTypes a constraints))] @ [(giveTypes a' constraints, giveTypes a'' constraints)]
+    | Cond -> 
+      constraints @ [(giveTypes a constraints, bool)] @ [(giveTypes a' constraints, giveTypes a'' constraints)]
 (* 
  * infer
  * This function ropes unification into the
@@ -54,12 +68,15 @@ let rec variables_types (ast : Exp.ast) (constraints : (Type.ty * Type.ty) list)
  * representing an expression and gives its type (or
  * else returns None).
  *)
-let infer (ast : Exp.ast) : Type.ty option = 
-  (* Step 1: Give every subexpression its own new type variable *)
-  (* Step 2: Give every program variable its own new type variable *)
   (* Step 3: Traverse the expression and collect constraints on the variables
   based on how they are used *)
   (* Step 4: Unify the constraints to get a unifier, a mapping from the original type 
   variables to their unified form *)
   (* Step 5: Use the unifier to recover the type of the original expression *)
-  
+let infer (ast : Exp.ast) : Type.ty option = 
+  (* Step 1: Give every subexpression its own new type variable *)
+  (* Step 2: Give every program variable its own new type variable *)
+  let constraintList = giveTypes ast [] in 
+  (* Step 3: Traverse the expression and collect constraints on the variables
+  based on how they are used *)
+    collectConstraints typeList []
