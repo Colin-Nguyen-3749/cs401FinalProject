@@ -16,4 +16,10 @@ let () =
   assert (read_back "" = "");
   assert (read_back "1 + 2 * 3" = "1 + 2 * 3");
   assert (read_back "let x = 1 in\nx + 1\n" = "let x = 1 in\nx + 1\n");
+
+  assert (read_back "if true then  1  else  2" =
+           "if true then  1  else  2");
+  assert (read_back "1 + 2 c" = "1 + 2 c");
+
+
   print_endline "PASS reader tests"
